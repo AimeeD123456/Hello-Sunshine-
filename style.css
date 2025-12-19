@@ -1,0 +1,199 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  background: url('background.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 2rem;
+}
+
+/* CARD */
+.card {
+  background: #ffffff;
+  padding: 2rem 3rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  text-align: center;
+  max-width: 450px;
+  width: 100%;
+  position: relative;
+}
+
+/* CORNER ICON */
+.corner-icon {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 80px;
+  height: 80px;
+  z-index: 10;
+}
+
+.hero-image {
+  width: 150px;
+  max-width: 50%;
+  margin-bottom: 0.5rem;
+}
+
+/* CUSTOM FONT */
+@font-face {
+  font-family: 'CINCIN';
+  src: url('CINCIN-Regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* TITLE */
+h1 {
+  font-family: 'CINCIN', sans-serif;
+  font-size: 3rem;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  font-weight: 400;
+}
+
+/* SUNSHINE BUTTON ONLY */
+#sunshineButton {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  background: #ffd54f;
+  color: #333;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+#sunshineButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  background: #ffca28;
+}
+
+/* PROMPTS */
+.hidden { display: none; }
+
+.prompt {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.prompt-item {
+  background: #fdebb1;
+  border: 1px solid #f4d980;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  text-align: center;
+  animation: softIn 0.6s ease-out;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.prompt-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.10);
+}
+
+@keyframes softIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* TOGGLE – TOP RIGHT OF SCREEN */
+.mode-toggle-container {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  background: rgba(235, 235, 235, 0.95);
+  border-radius: 999px;
+  padding: 4px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  z-index: 9999;
+}
+
+/* Toggle buttons (do NOT inherit sunshine button styles) */
+.mode-btn {
+  border: none;
+  background: transparent;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  color: rgba(0,0,0,0.55);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.mode-btn.active {
+  background: white;
+  color: #3b82f6;
+}
+
+/* NIGHT MODE */
+body.night {
+  background: url('backgroundnight.png') no-repeat center center fixed;
+  background-size: cover;
+  color: #f5f5f5;
+}
+
+body.night .card {
+  background: #1e1e1e;
+  color: #f5f5f5;
+}
+
+body.night .prompt-item {
+  background: #2a2a2a;
+  border: 1px solid #444;
+  color: #f5f5f5;
+}
+
+body.night #sunshineButton {
+  background: #90caf9;
+  color: #1e1e1e;
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+  .mode-toggle-container { top: 12px; right: 12px; }
+  .mode-btn { padding: 8px 14px; font-size: 14px; }
+  h1 { font-size: 2.2rem; }
+  .card { padding: 1.5rem 1.5rem; }
+}
+
+.mode-toggle-container .mode-btn {
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  padding: 10px 18px !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+
+.mode-toggle-container .mode-btn.active {
+  background: #fff !important;
+  color: #3b82f6 !important;
+}
